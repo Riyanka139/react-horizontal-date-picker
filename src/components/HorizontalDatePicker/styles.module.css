@@ -1,0 +1,229 @@
+.root {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem 0;
+  background-color: var(--hdp-background, #ffffff);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.monthLabel {
+  margin: 0;
+  padding: 0 0 0.125rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--hdp-primary, #5565f2);
+  white-space: nowrap;
+}
+
+.monthLabelSticky {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  align-self: flex-start;
+  width: fit-content;
+  padding-right: 0.5rem;
+  background-color: var(--hdp-background, #ffffff);
+}
+
+.navigation {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.arrowButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--hdp-arrow-background, var(--hdp-primary, #5565f2));
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.arrowButton:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--hdp-arrow-background, var(--hdp-primary, #5565f2)) 88%,
+    #000000
+  );
+  transform: scale(1.04);
+}
+
+.arrowButton:active {
+  transform: scale(0.96);
+}
+
+.arrowButton:focus-visible {
+  outline: 2px solid var(--hdp-primary, #5565f2);
+  outline-offset: 2px;
+}
+
+.arrowIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.scrollContainer {
+  display: flex;
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  gap: var(--hdp-gap, 0.75rem);
+  padding: 0.25rem 0;
+  scroll-behavior: smooth;
+  overflow-x: auto;
+  overflow-y: clip;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.scrollContainerSwipeable {
+  touch-action: pan-x;
+}
+
+.scrollContainerNotSwipeable {
+  touch-action: pan-y;
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.monthContainer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.375rem;
+  overflow: visible;
+}
+
+.daysContainer {
+  display: flex;
+  gap: var(--hdp-gap, 0.75rem);
+}
+
+.dateCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--hdp-date-card-width, 3.25rem);
+  min-width: var(--hdp-date-card-width, 3.25rem);
+  height: var(--hdp-date-card-height, 3.25rem);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--hdp-border-radius, 50%);
+  background-color: transparent;
+  color: var(--hdp-text, var(--hdp-primary, #010210));
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.dateCard:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--hdp-primary, #5565f2) 35%, transparent);
+}
+
+.dateCard:focus-visible {
+  outline: 2px solid var(--hdp-primary, #5565f2);
+  outline-offset: 2px;
+}
+
+.dateCard:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.dateCardActive {
+  border-color: var(--hdp-border, #5565f2);
+  background-color: var(--hdp-background, #ffffff);
+  color: var(--hdp-selected-text, var(--hdp-primary, #5565f2));
+}
+
+.dateCardActive:hover:not(:disabled) {
+  border-color: var(--hdp-border, #5565f2);
+  background-color: var(--hdp-background, #ffffff);
+  color: var(--hdp-selected-text, var(--hdp-primary, #5565f2));
+}
+
+.dateCardDisabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.dayName {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: capitalize;
+}
+
+.dayNumber {
+  margin-top: 0.125rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .monthLabel {
+    font-size: 1rem;
+  }
+
+  .arrowButton {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .dateCard {
+    width: var(--hdp-date-card-width, 3rem);
+    min-width: var(--hdp-date-card-width, 3rem);
+    height: var(--hdp-date-card-height, 3rem);
+  }
+
+  .dayName {
+    font-size: 0.6875rem;
+  }
+
+  .dayNumber {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .monthLabel {
+    font-size: 1.25rem;
+  }
+}
